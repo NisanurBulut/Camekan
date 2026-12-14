@@ -26,4 +26,14 @@ describe('shows the item range and total on the first page', () => {
    expect(response).toContain('1- 6 / 23');
   });
 
-})
+  it('should show the correct item range and total on page 4', async ()=>{
+    const response = await render(4,6,23);
+    expect(response).toContain('19- 23 / 23');
+  });
+
+  it('shows 0 / 0 when there are no items', async() => {
+    const response = await render(6, 6, 0);
+    expect(response).toContain('0 / 0');
+  });
+
+});

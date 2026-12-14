@@ -13,7 +13,7 @@
       / <strong>{{ this.totalCount }}</strong> {{ 'PAGING.RECORDS' | translate }}</span
       >
     }
-    @if (totalCount && totalCount === 0) {
+    @if (totalCount===0) {
       <span>
         <strong>0</strong> / <strong>0</strong> {{ 'PAGING.RECORDS' | translate }}
       </span>
