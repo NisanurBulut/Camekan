@@ -3,6 +3,7 @@ services:
     image: redis
     ports:
       - "6379:6379"
+    restart: unless-stopped
     volumes:
       - redis-data:/data
 
