@@ -74,9 +74,8 @@ describe('AccountService', () => {
     expect(localStorage.getItem('token')).toBe('old-token');
   });
 
-  // Known bug: for a deleted user the API answers 200 with an empty body, and currentUser$ stays silent.
   // authGuard then waits forever. Change it.fails to it when this is fixed.
-  it.fails('emits a value when the API returns an empty user', () => {
+  it('emits a value when the API returns an empty user', () => {
     localStorage.setItem('token', 'old-token');
     const { service, http } = create();
     let emitted = false;
