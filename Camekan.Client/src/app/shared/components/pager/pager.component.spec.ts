@@ -12,7 +12,7 @@ describe('PagerComponent', () => {
     // çalıştır
     component.onPageChanged({
       page: 3,
-      itemsPerPage: 0
+      itemsPerPage: 6
     });
 
     expect(listener).toHaveBeenCalledWith(3);
