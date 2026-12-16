@@ -6,7 +6,6 @@ using Camekan.DataTransferObject;
 using Camekan.Entities;
 using Camekan.Util.Errors;
 using Camekan.Util.Helpers;
-using Camekan.WebAPI.Controllers;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;

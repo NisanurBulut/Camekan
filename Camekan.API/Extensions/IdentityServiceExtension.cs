@@ -7,7 +7,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 
-namespace Camekan.WebAPI.Extensions
+namespace Camekan.API.Extensions
 {
     public static class IdentityServiceExtension
     {

@@ -2,7 +2,7 @@
 using Camekan.Entities;
 using Camekan.DataTransferObject;
 using Camekan.Util.Errors;
-using Camekan.WebAPI.Extensions;
+using Camekan.API.Extensions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -11,7 +11,7 @@ using AutoMapper;
 using Camekan.DataAccess.Repositories;
 using System.Threading;
 
-namespace Camekan.WebAPI.Controllers
+namespace Camekan.API.Controllers
 {
     public class AccountController : BaseApiController
     {

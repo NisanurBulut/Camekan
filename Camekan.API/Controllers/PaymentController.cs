@@ -11,7 +11,7 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Camekan.WebAPI.Controllers
+namespace Camekan.API.Controllers
 {
     [Authorize(AuthenticationSchemes = "Bearer")]
    

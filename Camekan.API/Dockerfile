@@ -4,7 +4,7 @@ WORKDIR /src
 
 COPY . .
 
-RUN dotnet publish Camekan.API/Camekan.WebAPI.csproj -c Release -o /app
+RUN dotnet publish Camekan.API/Camekan.API.csproj -c Release -o /app
 
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0
@@ -13,5 +13,5 @@ WORKDIR /app
 
 COPY --from=build app .
 
-ENTRYPOINT [ "dotnet", "Camekan.WebAPI.dll" ]
+ENTRYPOINT [ "dotnet", "Camekan.API.dll" ]
 

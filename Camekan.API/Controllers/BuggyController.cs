@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace Camekan.WebAPI.Controllers
+namespace Camekan.API.Controllers
 {
     public class BuggyController :BaseApiController
     {

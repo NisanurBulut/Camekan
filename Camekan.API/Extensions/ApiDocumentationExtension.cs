@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using System.Linq;
 
-namespace Camekan.WebAPI.Extensions
+namespace Camekan.API.Extensions
 {
     public static class ApiDocumentationExtension
     {
