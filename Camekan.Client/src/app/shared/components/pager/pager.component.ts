@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { PaginationComponent } from 'ngx-bootstrap/pagination';
+import { PaginationComponent, PageChangedEvent } from 'ngx-bootstrap/pagination';
 import { FormsModule } from '@angular/forms';
 
 
@@ -16,7 +16,7 @@ export class PagerComponent {
   @Output() pageChanged = new EventEmitter<number>();
   constructor() { }
 
-  onPageChanged(event: any) {
+  onPageChanged(event: PageChangedEvent): void {
     this.pageChanged.emit(event.page);
   }
 }

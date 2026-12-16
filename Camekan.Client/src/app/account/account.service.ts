@@ -54,6 +54,9 @@ export class AccountService {
           localStorage.setItem('token', user.token);
           this.currentUserSource.next(user);
         }
+        else {
+          this.currentUserSource.next(null);
+        }
       }),
       catchError((error: HttpErrorResponse) => {
         // Only 401 means the token is bad. Offline or 5xx keeps it, so a reload logs in again.
