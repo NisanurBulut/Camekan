@@ -5,7 +5,7 @@ using Camekan.DataTransferObject;
 using Camekan.Entities;
 using Camekan.Util.Errors;
 using Camekan.Util.Helpers;
-using Camekan.WebAPI.Extensions;
+using Camekan.API.Extensions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
@@ -13,7 +13,7 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Camekan.WebAPI.Controllers
+namespace Camekan.API.Controllers
 {
     [Authorize(AuthenticationSchemes = "Bearer")]
     public class OrderController : BaseApiController

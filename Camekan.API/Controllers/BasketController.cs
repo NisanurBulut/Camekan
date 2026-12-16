@@ -10,7 +10,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace Camekan.WebAPI.Controllers
+namespace Camekan.API.Controllers
 {
     public class BasketController : BaseApiController
     {

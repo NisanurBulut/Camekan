@@ -23,6 +23,7 @@
   <img alt="Angular 21" src="https://img.shields.io/badge/Angular-21-DD0031?logo=angular&logoColor=white">
   <img alt="SQLite" src="https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white">
   <img alt="Redis" src="https://img.shields.io/badge/Redis-DC382D?logo=redis&logoColor=white">
+  <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white">
   <img alt="Stripe" src="https://img.shields.io/badge/Stripe-635BFF?logo=stripe&logoColor=white">
   <img alt="License: GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-blue">
 </p>
@@ -104,8 +105,64 @@
 | API | ASP.NET Core 10, EF Core 10 (SQLite), Identity, JWT, AutoMapper, FluentValidation |
 | Cache and payments | Redis (basket, response cache), Stripe (PaymentIntents and webhook) |
 | Client | Angular 21 (standalone, zoneless, signals), ngx-translate, Chart.js, Bootswatch |
+| Containers | Docker, Docker Compose (API and Redis) |
 
 ## Quick start
+
+### With Docker
+
+Docker Compose starts the API and Redis together. You do not need the .NET SDK or a local Redis. The Angular client still runs with Node.
+
+**1. Add your keys.** Create this file on Windows:
+
+`%APPDATA%\Microsoft\UserSecrets\208689f0-ac39-453b-ba97-beaa1cb21f70\secrets.json`
+
+```json
+{
+  "Token:Key": "<at least 64 bytes>",
+  "StripeSettings:SecretKey": "<your Stripe secret key>",
+  "StripeSettings:WebhookSecret": "<your Stripe webhook secret>"
+}
+```
+
+This command makes a `Token:Key`:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(64).toString('base64'))"
+```
+
+The shop works without Stripe keys, but the payment step needs them. On macOS and Linux, put the file in `~/.microsoft/usersecrets/<same id>/` and change `${APPDATA}/Microsoft/UserSecrets` to `~/.microsoft/usersecrets` in `compose.yml`.
+
+**2. Start the API and Redis** from the root folder:
+
+```bash
+docker compose up -d --build
+```
+
+**3. Start the client:**
+
+```bash
+cd Camekan.Client
+cp src/environments/stripe-key.example.ts src/environments/stripe-key.ts
+npm install
+npm start
+```
+
+| Address | What is it? |
+|---|---|
+| http://localhost:4200 | Shop |
+| http://localhost:63484/scalar/v1 | API docs |
+
+The first start creates the SQLite database and adds sample books. The dashboard also needs its SQL views: run `Camekan.DataAccess/Sql/dashboard_views.sql` once on `Camekan.DataAccess/Camekan.db` with any SQLite tool.
+
+| Command | What does it do? |
+|---|---|
+| `docker compose up -d --build` | Builds the API again after a C# change and starts it |
+| `docker compose logs api` | Shows the API logs |
+| `docker compose stop api` | Stops the API, so you can run it from Visual Studio on the same port |
+| `docker compose down` | Stops and removes the containers, keeps the data |
+
+### Without Docker
 
 ```bash
 # API (needs Redis on localhost:6379)

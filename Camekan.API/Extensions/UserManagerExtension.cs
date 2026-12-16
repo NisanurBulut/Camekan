@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using Camekan.Entities;
 using System.Threading;
 
-namespace Camekan.WebAPI.Extensions
+namespace Camekan.API.Extensions
 {
     public static class UserManagerExtension
     {
