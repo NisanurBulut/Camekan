@@ -7,5 +7,22 @@ services:
     volumes:
       - redis-data:/data
 
+  api:
+    build:
+      context: .
+      dockerfile: Camekan.API/Dockerfile
+    ports:
+      - "63484:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__Redis=redis
+    volumes:
+      - ./Camekan.DataAccess:/Camekan.DataAccess
+      - ${APPDATA}/Microsoft/UserSecrets:/root/.microsoft/usersecrets:ro
+    depends_on:
+      - redis
+    
+
 volumes:
   redis-data:
+  
