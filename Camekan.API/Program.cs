@@ -4,7 +4,6 @@ using Camekan.DataAccess.Context;
 using Camekan.Entities;
 using Camekan.Util.Mapping;
 using Camekan.Util.Middleware;
-using Camekan.WebAPI.Extensions;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;

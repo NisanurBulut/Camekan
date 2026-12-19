@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
 VisualStudioVersion = 18.10.12224.181
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Camekan.WebAPI", "Camekan.API\Camekan.WebAPI.csproj", "{28B4A09E-CA08-443B-9E92-CAEBDF5F25CD}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Camekan.API", "Camekan.API\Camekan.API.csproj", "{28B4A09E-CA08-443B-9E92-CAEBDF5F25CD}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Camekan.Entities", "Camekan.Entities\Camekan.Entities.csproj", "{F56CE6C7-7855-4B6B-A702-E3B2739A596A}"
 EndProject
