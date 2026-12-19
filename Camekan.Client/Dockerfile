@@ -1,7 +1,8 @@
 FROM node:22 AS build
 WORKDIR /src
-COPY Camekan.Client/ .
+COPY Camekan.Client/package*.json ./
 RUN npm ci
+COPY Camekan.Client/ .
 RUN npm run build
 
 FROM nginx:alpine
