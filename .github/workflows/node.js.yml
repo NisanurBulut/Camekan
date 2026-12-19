@@ -34,6 +34,12 @@ jobs:
     - run: npm run lint
     - run: npm test -- --no-watch
     - run: npm run build
+  docker-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp Camekan.Client/src/environments/stripe-key.example.ts Camekan.Client/src/environments/stripe-key.ts
+      - run: docker compose build
   label-hotfix:
     runs-on: ubuntu-latest
     permissions:
@@ -50,7 +56,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh api repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/labels -f "labels[]=enhancement"
   release:
-    needs: build
+    needs: [build, docker-build]
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     permissions:
