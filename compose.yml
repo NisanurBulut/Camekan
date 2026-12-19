@@ -16,12 +16,21 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ConnectionStrings__Redis=redis
+      - Token__Key=${TOKEN_KEY}
+      - StripeSettings__SecretKey=${STRIPE_SECRET_KEY}
+      - StripeSettings__WebhookSecret=${STRIPE_WEBHOOK_SECRET}
     volumes:
       - ./Camekan.DataAccess:/Camekan.DataAccess
-      - ${APPDATA}/Microsoft/UserSecrets:/root/.microsoft/usersecrets:ro
     depends_on:
       - redis
-    
+  client:
+    build:
+      context: .
+      dockerfile: Camekan.Client/Dockerfile
+    ports:
+      - "4200:80"
+    depends_on:
+      - api  
 
 volumes:
   redis-data:

@@ -28,16 +28,16 @@
   <img alt="License: GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-blue">
 </p>
 
-## Features
+## ✨ Features
 
-- **Shop:** search, sort, filter by publisher and type, paging
-- **Basket:** kept in Redis, updates instantly, survives a page refresh
-- **Checkout:** address, delivery, review and card payment with Stripe
-- **Orders:** history list with a spending summary
-- **Dashboard:** sales charts (Chart.js)
-- **Accounts:** JWT login and ASP.NET Identity
-- **Design:** dark and light theme, Turkish and English, empty and error states
-- **API docs:** Scalar (OpenAPI) in development
+- 📚 **Shop:** search, sort, filter by publisher and type, paging
+- 🛒 **Basket:** kept in Redis, updates instantly, survives a page refresh
+- 💳 **Checkout:** address, delivery, review and card payment with Stripe
+- 📦 **Orders:** history list with a spending summary
+- 📊 **Dashboard:** sales charts (Chart.js)
+- 🔐 **Accounts:** JWT login and ASP.NET Identity
+- 🎨 **Design:** dark and light theme, Turkish and English, empty and error states
+- 📖 **API docs:** Scalar (OpenAPI) in development
 
 <p align="center">
   <a href="Trailers/Camekan_shop.jpeg">
@@ -45,7 +45,7 @@
   </a>
 </p>
 
-## A quick tour
+## 📸 A quick tour
 
 <table>
   <tr>
@@ -71,7 +71,7 @@
 </table>
 
 <details>
-<summary><b>Empty, error and success states</b></summary>
+<summary><b>🖼️ Empty, error and success states</b></summary>
 
 <table>
   <tr>
@@ -98,79 +98,75 @@
 
 </details>
 
-## Tech stack
+## 🛠️ Tech stack
 
 | Layer | Tools |
 |---|---|
-| API | ASP.NET Core 10, EF Core 10 (SQLite), Identity, JWT, AutoMapper, FluentValidation |
-| Cache and payments | Redis (basket, response cache), Stripe (PaymentIntents and webhook) |
-| Client | Angular 21 (standalone, zoneless, signals), ngx-translate, Chart.js, Bootswatch |
-| Containers | Docker, Docker Compose (API and Redis) |
+| ⚙️ API | ASP.NET Core 10, EF Core 10 (SQLite), Identity, JWT, AutoMapper, FluentValidation |
+| ⚡ Cache and payments | Redis (basket, response cache), Stripe (PaymentIntents and webhook) |
+| 🅰️ Client | Angular 21 (standalone, zoneless, signals), ngx-translate, Chart.js, Bootswatch |
+| 🐳 Containers | Docker, Docker Compose (API, client and Redis), nginx |
 
-## Quick start
+## 🚀 Quick start
 
-### With Docker
+### 🐳 With Docker
 
-Docker Compose starts the API and Redis together. You do not need the .NET SDK or a local Redis. The Angular client still runs with Node.
+Docker Compose starts the API, the client and Redis together. You only need Docker: no .NET SDK, Node or local Redis.
 
-**1. Add your keys.** Create this file on Windows:
-
-`%APPDATA%\Microsoft\UserSecrets\208689f0-ac39-453b-ba97-beaa1cb21f70\secrets.json`
-
-```json
-{
-  "Token:Key": "<at least 64 bytes>",
-  "StripeSettings:SecretKey": "<your Stripe secret key>",
-  "StripeSettings:WebhookSecret": "<your Stripe webhook secret>"
-}
-```
-
-This command makes a `Token:Key`:
+**1️⃣ Create your key files** from the examples, in the root folder:
 
 ```bash
-node -e "console.log(require('crypto').randomBytes(64).toString('base64'))"
+cp .env.example .env
+cp Camekan.Client/src/environments/stripe-key.example.ts Camekan.Client/src/environments/stripe-key.ts
 ```
 
-The shop works without Stripe keys, but the payment step needs them. On macOS and Linux, put the file in `~/.microsoft/usersecrets/<same id>/` and change `${APPDATA}/Microsoft/UserSecrets` to `~/.microsoft/usersecrets` in `compose.yml`.
+Git ignores both new files, so your keys stay on your computer.
 
-**2. Start the API and Redis** from the root folder:
+**2️⃣ Add your keys.** Only `TOKEN_KEY` is required. The shop works without Stripe keys, but the payment step needs them.
+
+| 🔑 Key | File | Value |
+|---|---|---|
+| `TOKEN_KEY` | `.env` | At least 64 bytes, signs the login tokens |
+| `STRIPE_SECRET_KEY` | `.env` | Stripe secret key (`sk_test_...`) |
+| `STRIPE_WEBHOOK_SECRET` | `.env` | Stripe webhook secret (`whsec_...`) |
+| `stripePublishableKey` | `stripe-key.ts` | Stripe publishable key (`pk_test_...`) |
+
+This command makes a `TOKEN_KEY`:
+
+```bash
+docker run --rm node:22 node -e "console.log(require('crypto').randomBytes(64).toString('base64'))"
+```
+
+**3️⃣ Start everything:**
 
 ```bash
 docker compose up -d --build
 ```
 
-**3. Start the client:**
-
-```bash
-cd Camekan.Client
-cp src/environments/stripe-key.example.ts src/environments/stripe-key.ts
-npm install
-npm start
-```
-
 | Address | What is it? |
 |---|---|
-| http://localhost:4200 | Shop |
-| http://localhost:63484/scalar/v1 | API docs |
+| http://localhost:4200 | 🛍️ Shop |
+| http://localhost:63484/scalar/v1 | 📖 API docs |
 
 The first start creates the SQLite database and adds sample books. The dashboard also needs its SQL views: run `Camekan.DataAccess/Sql/dashboard_views.sql` once on `Camekan.DataAccess/Camekan.db` with any SQLite tool.
 
 | Command | What does it do? |
 |---|---|
-| `docker compose up -d --build` | Builds the API again after a C# change and starts it |
+| `docker compose up -d --build` | Builds the images again after a code change and starts them |
 | `docker compose logs api` | Shows the API logs |
 | `docker compose stop api` | Stops the API, so you can run it from Visual Studio on the same port |
+| `docker compose stop client` | Stops the client, so you can run `npm start` on the same port |
 | `docker compose down` | Stops and removes the containers, keeps the data |
 
-### Without Docker
+### 💻 Without Docker
 
 ```bash
 # API (needs Redis on localhost:6379)
 cd Camekan.API
 cp appsettings.example.json appsettings.json   # add your Stripe keys and a Token:Key
-dotnet run
+dotnet run --urls http://localhost:63484
 
-# Client
+# Client (in a second terminal, from the root folder)
 cd Camekan.Client
 cp src/environments/stripe-key.example.ts src/environments/stripe-key.ts
 npm install
@@ -178,9 +174,9 @@ npm start
 ```
 
 <details>
-<summary><b>Architecture notes</b></summary>
+<summary><b>🏗️ Architecture notes</b></summary>
 
-## Architecture
+## 🏗️ Architecture
 
 ```mermaid
 flowchart LR
@@ -192,7 +188,7 @@ flowchart LR
     ST -.->|"webhook"| API
 ```
 
-### From basket to paid order
+### 💳 From basket to paid order
 
 ```mermaid
 sequenceDiagram
@@ -222,7 +218,7 @@ sequenceDiagram
 
 The price is never trusted from the browser: the API recalculates the amount from the database before it talks to Stripe.
 
-### Solution layout
+### 📁 Solution layout
 
 | Project | Role |
 |---|---|
@@ -236,7 +232,7 @@ The price is never trusted from the browser: the API recalculates the amount fro
 Dependencies point downward: `API` → `DataAccess` and `Util` → `DataTransferObject` → `Entities`.
 
 <details>
-<summary><b>What I practised building this</b></summary>
+<summary><b>🎓 What I practised building this</b></summary>
 
 - **ASP.NET Identity:** context boundaries, `UserManager` and `SignInManager`, extensions, JWT
 - **Repository pattern:** separation of concerns, less duplicated query code, business code decoupled from data access
