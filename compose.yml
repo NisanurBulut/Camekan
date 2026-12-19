@@ -21,7 +21,14 @@ services:
       - ${APPDATA}/Microsoft/UserSecrets:/root/.microsoft/usersecrets:ro
     depends_on:
       - redis
-    
+  client:
+    build:
+      context: .
+      dockerfile: Camekan.Client/Dockerfile
+    ports:
+      - "4200:80"
+    depends_on:
+      - api  
 
 volumes:
   redis-data:
